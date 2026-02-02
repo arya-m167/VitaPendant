@@ -1,0 +1,220 @@
+body { font-family: Arial, sans-serif; padding: 8px; margin: 0; }
+.container { /* flush-left layout under nav */
+	max-width: none;
+	width: calc(100% - 40px);
+	margin-left: 20px;
+	margin-right: 0;
+	margin-top: 16px;
+	margin-bottom: 16px;
+	padding: 0 8px;
+}
+.controls button { margin-right: 8px; }
+.status { margin-top: 12px; background:#f7f7f7; padding:10px; border-radius:6px }
+
+.nav { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; background:linear-gradient(90deg,#08306b,#0b3b8a); color:#fff; border-radius:8px }
+.nav .brand { font-weight:800; color: #fff; font-size:1.1rem }
+.nav .links a { margin-left:12px; color: #08306b; text-decoration:none }
+
+/* pill style for nav links with bubble icon */
+.nav .links a {
+	display:inline-flex; align-items:center; gap:10px; padding:8px 14px; background:#fff; color:#06315a; border-radius:999px; box-shadow:0 6px 18px rgba(6,49,90,0.08); font-weight:600;
+}
+.nav .links a::before {
+	content: '';
+	width:18px; height:18px; border-radius:50%; display:inline-block;
+	background: linear-gradient(135deg,#3aa0ff,#3a84ff);
+	box-shadow: 0 3px 8px rgba(58,132,255,0.24), inset 0 -2px 6px rgba(255,255,255,0.16);
+}
+
+/* pill button base */
+.pill-btn { display:inline-flex; align-items:center; gap:10px; padding:8px 14px; border-radius:999px; border:none; cursor:pointer; font-weight:700; margin-left:8px }
+.pill-btn.primary { background: linear-gradient(90deg,#3aa0ff,#3a84ff); color: #05345a; box-shadow:0 8px 20px rgba(58,132,255,0.12) }
+.pill-btn.muted { background: #f3f5f7; color:#08314a }
+.pill-btn.danger { background: linear-gradient(90deg,#ff8a7a,#ff5b5b); color:#fff }
+.pill-btn:disabled { opacity:0.5; cursor:not-allowed }
+
+/* health pill */
+.health-pill { display:inline-flex; align-items:center; gap:10px; padding:8px 12px; background:#eef9f1; border-radius:999px; color:#0a5a2f; font-weight:700 }
+.health-pill .health-bubble { width:14px; height:14px; border-radius:50%; background:linear-gradient(135deg,#3ae08a,#0bb05a); box-shadow:0 4px 12px rgba(11,176,90,0.18) }
+.health-pill.danger { background:#ffecec; color:#8b1e1e }
+.health-pill.danger .health-bubble { background:linear-gradient(135deg,#ff8a7a,#ff5b5b) }
+
+.status-row { display:flex; align-items:center; justify-content:space-between; margin-top:18px }
+.status-left { display:flex; align-items:center }
+.status-right { display:flex; align-items:center }
+
+.dashboard { padding: 18px 0 }
+.cards { display:flex; gap:12px; flex-wrap:wrap }
+.card { background:#fff; padding:12px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.08); width:180px }
+.label { color:#666 }
+.value { font-size:20px; font-weight:700 }
+
+.status-row { display:flex; align-items:center; justify-content:space-between; margin-top:16px }
+.health.safe { color:green }
+.health.danger { color:red; font-weight:700 }
+.emergency { background:#d9534f; color:#fff; border:none; padding:8px 12px; border-radius:6px }
+
+.demo-controls { margin-top:12px }
+
+.contact-form input { margin-right:8px }
+.contact-list { margin-top:12px }
+
+/* Contacts page styles */
+.contact-form { display:flex; gap:8px; align-items:center; margin-bottom:12px }
+.contact-form input { padding:8px 10px; border-radius:8px; border:1px solid rgba(6,49,90,0.06); }
+.contact-form button { padding:8px 12px; border-radius:8px; border:none; background:linear-gradient(90deg,#3aa0ff,#3a84ff); color:#05345a; font-weight:700 }
+.contact-cards { display:flex; gap:12px; flex-wrap:wrap }
+.contact-card { min-width:220px; padding:14px; border-radius:12px; background:linear-gradient(180deg,#fff,#f8fbff); box-shadow:0 12px 30px rgba(6,49,90,0.04); border:1px solid rgba(6,49,90,0.03) }
+.contact-card .contact-name { font-weight:800; color:#06315a }
+.contact-card .contact-phone { color:#446; margin-bottom:8px }
+.contact-card .small { padding:6px 8px; border-radius:8px; background:#fff; box-shadow:0 6px 16px rgba(6,49,90,0.04); border:none }
+
+.history-list { margin-top:12px }
+.history-list .small { color:#666; font-size:12px }
+
+/* New styles to match the provided visual design */
+.result-rows { display:flex; gap:18px; margin-top:18px; flex-wrap:wrap }
+.result-card { flex:1 1 320px; border-radius:12px; padding:18px; color:#044; box-shadow:0 12px 30px rgba(6,49,90,0.06); background:linear-gradient(180deg,#ffffff,#f7fff7); border:1px solid rgba(6,49,90,0.03) }
+.result-card .result-main { display:flex; align-items:center; gap:18px }
+.result-card .big { font-size:44px; font-weight:800; color:#06315a }
+.result-card .label { color:#446; font-weight:600 }
+
+.result-card.sp02 { background: linear-gradient(90deg,#e6fbff,#e6fff4) }
+.result-card.hr { background: linear-gradient(90deg,#fff7e6,#fff4f0) }
+.result-card.resp { background: linear-gradient(90deg,#fff0f7,#fff8ff) }
+
+.history-row { display:flex; align-items:center; padding-top:8px }
+.history-left { width:140px }
+.history-title { font-weight:700; color:#222 }
+.history-values { display:flex; gap:8px }
+.hist-cell { background:rgba(255,255,255,0.6); padding:8px 10px; border-radius:6px; text-align:center }
+.hist-value { font-weight:700 }
+.hist-sub { color:#666; font-size:12px }
+
+.contact-cards { display:flex; gap:12px; flex-wrap:wrap }
+.contact-card { background:#fff; padding:12px; border-radius:8px; min-width:160px; box-shadow:0 1px 4px rgba(0,0,0,0.06) }
+.contact-card .contact-name { font-weight:700 }
+.contact-card .contact-phone { color:#666; margin-bottom:6px }
+.contact-card .small { background:#eee; border:none; padding:6px 8px; border-radius:6px }
+
+.history-cards { display:flex; flex-direction:column; gap:12px }
+.history-card { background:linear-gradient(180deg,#fff,#fbfdff); padding:14px; border-radius:12px; box-shadow:0 12px 30px rgba(6,49,90,0.04); border:1px solid rgba(6,49,90,0.03) }
+.hc-row { display:flex; justify-content:space-between; align-items:center }
+.hc-time { color:#666 }
+.hc-status.ok { color:green; font-weight:700 }
+.hc-status.danger { color:#c04646; font-weight:700 }
+
+/* Clear history button */
+.history-cards + .muted { margin-top:8px }
+.history-cards button { display:inline-flex }
+
+.muted { color:#777 }
+
+/* Register Page */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 20px;
+}
+
+.register-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  padding: 40px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.register-card h2 {
+  margin: 0 0 8px 0;
+  color: #08306b;
+  text-align: center;
+  font-size: 28px;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: #666;
+  margin: 0 0 32px 0;
+  font-size: 14px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0b3b8a;
+  box-shadow: 0 0 0 3px rgba(11, 59, 138, 0.1);
+}
+
+.register-btn {
+  margin-top: 12px;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+}
+
+.register-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #fee;
+  color: #c33;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  border-left: 4px solid #c33;
+}
+
+.register-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.register-footer p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.register-footer a {
+  color: #0b3b8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-footer a:hover {
+  text-decoration: underline;
+}

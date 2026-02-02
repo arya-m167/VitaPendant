@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+twilio
+sqlalchemy
+numpy
+pytest
+pandas
+pyarrow
+scikit-learn
+torch
+torchaudio
+matplotlib
+pyserial
