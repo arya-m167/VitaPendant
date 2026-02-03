@@ -14,6 +14,7 @@ class SensorData(BaseModel):
     spo2: Optional[int] = None
     steps: Optional[int] = None
     audio_features: Optional[List[float]]
+    sound: Optional[float] = None  # Sound level in decibels for fuzzy logic model
 
 
 class InferResult(BaseModel):

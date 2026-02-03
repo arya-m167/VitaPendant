@@ -13,6 +13,7 @@ const RX_CHAR_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e'
 function App() {
   const [connected, setConnected] = useState(false)
   const [demoRunning, setDemoRunning] = useState(false)
+  const [connectionLogId, setConnectionLogId] = useState(null)
   const deviceRef = useRef(null)
   const txCharRef = useRef(null)
   const rxCharRef = useRef(null)
@@ -32,6 +33,16 @@ function App() {
     try { return JSON.parse(localStorage.getItem('vita_history') || '[]') } catch { return [] }
   })
 
+  const backend = window.BACKEND_URL || 'http://localhost:8000'
+
+  // Load contacts from backend on mount
+  useEffect(() => {
+    fetch(`${backend}/contacts`)
+      .then(res => res.json())
+      .then(data => setContacts(data))
+      .catch(err => console.error('Failed to load contacts', err))
+  }, [])
+
   useEffect(() => {
     localStorage.setItem('vita_contacts', JSON.stringify(contacts))
   }, [contacts])
@@ -50,7 +61,6 @@ function App() {
       // Make emergency call to first contact
       const phone = window.EMERGENCY_CONTACT || (contacts[0] && contacts[0].phone) || ''
       if (phone) {
-        const backend = window.BACKEND_URL || 'http://localhost:8001'
         // Make emergency voice call
         fetch(`${backend}/emergency-call`, {
           method: 'POST',
@@ -89,7 +99,6 @@ function App() {
       setConnected(true)
 
       // Log connection to backend
-      const backend = window.BACKEND_URL || 'http://localhost:8001'
       fetch(`${backend}/connections/log`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -106,7 +115,6 @@ function App() {
       device.addEventListener('gattserverdisconnected', () => {
         setConnected(false)
         if (connectionLogId) {
-          const backend = window.BACKEND_URL || 'http://localhost:8001'
           fetch(`${backend}/connections/${connectionLogId}/disconnect`, { method: 'PUT' }).catch(() => {})
         }
         setConnectionLogId(null)
@@ -146,7 +154,6 @@ function App() {
       else setRespiratoryRate(12 + Math.floor(Math.random() * 8))
 
       // Send to backend for inference
-      const backend = window.BACKEND_URL || 'http://localhost:8001'
       fetch(`${backend}/infer`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -166,7 +173,6 @@ function App() {
     setDemoRunning(true)
     window.__vita_demo_running = true
     window.__vita_demo_count = 0
-    const backend = window.BACKEND_URL || 'http://localhost:8001'
     const interval = setInterval(async () => {
       window.__vita_demo_count = (window.__vita_demo_count || 0) + 1
       
@@ -235,7 +241,6 @@ function App() {
               onEmergency={() => {
                 const phone = window.EMERGENCY_CONTACT || (contacts[0] && contacts[0].phone) || ''
                 if (phone) {
-                  const backend = window.BACKEND_URL || 'http://localhost:8001'
                   // Make emergency voice call
                   fetch(`${backend}/emergency-call`, {
                     method: 'POST',

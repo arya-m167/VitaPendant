@@ -3,51 +3,61 @@ import React, { useState } from 'react'
 export default function Contacts({ contacts, onAdd }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+  const [localContacts, setLocalContacts] = useState(contacts)
+  const backend = 'http://localhost:8000'
+
+  // Update local state when props change
+  React.useEffect(() => {
+    setLocalContacts(contacts)
+  }, [contacts])
 
   function submit(e) {
     e.preventDefault()
     if (!name || !phone) return
     
     // Add to backend database
-    const backend = window.BACKEND_URL || 'http://localhost:8001'
     fetch(`${backend}/contacts?name=${encodeURIComponent(name)}&phone=${encodeURIComponent(phone)}`, {
       method: 'POST'
     })
       .then(res => res.json())
       .then(newContact => {
+        setLocalContacts(prev => [...prev, newContact])
         onAdd(newContact)
         setName('')
         setPhone('')
       })
       .catch(err => {
         console.error('Failed to add contact', err)
-        // Fallback to local add
-        onAdd({ name, phone })
-        setName('')
-        setPhone('')
+        alert('Failed to add contact: ' + err.message)
       })
   }
 
   function remove(i) {
-    const contact = contacts[i]
-    if (!contact || !contact.id) return
+    const contact = localContacts[i]
+    if (!contact || !contact.id) {
+      alert('Cannot remove contact: missing ID')
+      return
+    }
     
     // Delete from backend database
-    const backend = window.BACKEND_URL || 'http://localhost:8001'
     fetch(`${backend}/contacts/${contact.id}`, { method: 'DELETE' })
+      .then(res => {
+        if (!res.ok) throw new Error('Delete failed')
+        return res.json()
+      })
       .then(() => {
-        const list = [...contacts]
-        list.splice(i, 1)
-        localStorage.setItem('vita_contacts', JSON.stringify(list))
-        window.location.reload()
+        // Update local state
+        setLocalContacts(prev => prev.filter((_, index) => index !== i))
+        // Reload contacts from backend to ensure sync
+        return fetch(`${backend}/contacts`)
+      })
+      .then(res => res.json())
+      .then(updatedContacts => {
+        setLocalContacts(updatedContacts)
       })
       .catch(err => {
         console.error('Failed to delete contact', err)
-        // Fallback to local remove
-        const list = [...contacts]
-        list.splice(i, 1)
-        localStorage.setItem('vita_contacts', JSON.stringify(list))
-        window.location.reload()
+        alert('Failed to remove contact: ' + err.message)
       })
   }
 
@@ -61,9 +71,9 @@ export default function Contacts({ contacts, onAdd }) {
       </form>
 
       <div className="contact-cards">
-        {contacts.length === 0 && <div className="muted">No contacts yet</div>}
-        {contacts.map((c, i) => (
-          <div className="contact-card" key={i}>
+        {localContacts.length === 0 && <div className="muted">No contacts yet</div>}
+        {localContacts.map((c, i) => (
+          <div className="contact-card" key={c.id || i}>
             <div className="contact-name">{c.name}</div>
             <div className="contact-phone">{c.phone}</div>
             <div><button className="small pill-btn muted" onClick={()=>remove(i)}>Remove</button></div>
