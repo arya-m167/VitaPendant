@@ -129,6 +129,7 @@ This multi-model approach is more robust than relying on a single detection meth
 
 ## Contributors
 Arya Anil Munde 
+
 Janhavi Munot 
 
 Fun fact: This project placed as first runner-up at The AI Applications and Innovations Contest 2026 at the Hong Kong Polytechnic University! 
