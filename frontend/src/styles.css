@@ -83,6 +83,10 @@ body { font-family: Arial, sans-serif; padding: 8px; margin: 0; }
 .result-card.hr { background: linear-gradient(90deg,#fff7e6,#fff4f0) }
 .result-card.resp { background: linear-gradient(90deg,#fff0f7,#fff8ff) }
 
+.long-press { position: relative; cursor: pointer; user-select: none; }
+.long-press.holding { box-shadow: 0 0 0 2px rgba(255, 91, 91, 0.35); }
+.long-press:focus-visible { outline: 2px solid rgba(11, 59, 138, 0.5); outline-offset: 2px; }
+
 .history-row { display:flex; align-items:center; padding-top:8px }
 .history-left { width:140px }
 .history-title { font-weight:700; color:#222 }

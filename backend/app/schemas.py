@@ -8,18 +8,31 @@ class AccelSample(BaseModel):
     z: float
 
 
+class GyroSample(BaseModel):
+    x: float
+    y: float
+    z: float
+
+
 class SensorData(BaseModel):
     accel: List[AccelSample]
-    heart_rate: Optional[float]
+    gyro: Optional[List[GyroSample]] = None
+    heart_rate: Optional[float] = None
     spo2: Optional[int] = None
     steps: Optional[int] = None
-    audio_features: Optional[List[float]]
+    cadence: Optional[float] = None  # Steps per minute
+    walking_speed: Optional[float] = None  # Meters per second
+    temperature: Optional[float] = None
+    audio_features: Optional[List[float]] = None
     sound: Optional[float] = None  # Sound level in decibels for fuzzy logic model
 
 
 class InferResult(BaseModel):
     fall: bool
     score: float
+    confidence: Optional[float] = None
+    models_used: Optional[List[str]] = None
+    model_details: Optional[List[dict]] = None
 
 
 class AlertRequest(BaseModel):

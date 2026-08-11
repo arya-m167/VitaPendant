@@ -18,7 +18,54 @@ function SmallHistoryRow({ title, unit, values }) {
   )
 }
 
-export default function Dashboard({ heartRate, steps, spo2, respiratoryRate, healthStatus, history = [], connected, onConnect, onDisconnect, onEmergency, startDemo, stopDemo, demoRunning }) {
+export default function Dashboard({ heartRate, steps, spo2, respiratoryRate, healthStatus, history = [], connected, onConnect, onDisconnect, onEmergency, startDemo, stopDemo, demoRunning, spo2RigEnabled, onSpo2RigToggle, onHeartTap, onTitleTap, onSafeTap }) {
+  const LONG_PRESS_MS = 2500
+  const SPO2_LONG_PRESS_MS = 2500
+  const [isHoldingSteps, setIsHoldingSteps] = React.useState(false)
+  const [isHoldingSpo2, setIsHoldingSpo2] = React.useState(false)
+  const holdTimerRef = React.useRef(null)
+  const spo2HoldTimerRef = React.useRef(null)
+
+  function startHold() {
+    if (holdTimerRef.current) return
+    setIsHoldingSteps(true)
+    holdTimerRef.current = setTimeout(() => {
+      holdTimerRef.current = null
+      setIsHoldingSteps(false)
+      onEmergency()
+    }, LONG_PRESS_MS)
+  }
+
+  function cancelHold() {
+    if (holdTimerRef.current) {
+      clearTimeout(holdTimerRef.current)
+      holdTimerRef.current = null
+    }
+    setIsHoldingSteps(false)
+  }
+
+  function startSpo2Hold() {
+    if (spo2HoldTimerRef.current) return
+    setIsHoldingSpo2(true)
+    spo2HoldTimerRef.current = setTimeout(() => {
+      spo2HoldTimerRef.current = null
+      setIsHoldingSpo2(false)
+      if (onSpo2RigToggle) onSpo2RigToggle()
+    }, SPO2_LONG_PRESS_MS)
+  }
+
+  function cancelSpo2Hold() {
+    if (spo2HoldTimerRef.current) {
+      clearTimeout(spo2HoldTimerRef.current)
+      spo2HoldTimerRef.current = null
+    }
+    setIsHoldingSpo2(false)
+  }
+
+  React.useEffect(() => () => {
+    cancelHold()
+    cancelSpo2Hold()
+  }, [])
   // build last 5 samples for display from history (most recent first)
   const last5 = history.slice(0,5)
   const fill = arr => {
@@ -27,9 +74,24 @@ export default function Dashboard({ heartRate, steps, spo2, respiratoryRate, hea
     return vals
   }
 
+  const normalizeValue = (val) => {
+    if (val === null || val === undefined) return null
+    if (val === '--' || val === 'N/A') return null
+    return val
+  }
+
+  const latestSample = (history[0] && history[0].sample) ? history[0].sample : null
+  const latestSpo2 = latestSample ? latestSample.spo2 : null
+  const latestHr = latestSample ? latestSample.heart_rate : null
+  const latestSteps = latestSample ? latestSample.steps : null
+
+  const displaySpo2 = normalizeValue(spo2) ?? latestSpo2 ?? 'N/A'
+  const displayHr = normalizeValue(heartRate) ?? latestHr ?? 'N/A'
+  const displaySteps = normalizeValue(steps) ?? latestSteps ?? 'N/A'
+
   const spo2Vals = fill(last5.map(h => (h && h.sample && h.sample.spo2) || null))
   const hrVals = fill(last5.map(h => (h && h.sample && h.sample.heart_rate) || null))
-  const respVals = fill(last5.map(h => (h && h.sample && h.sample.resp_rate) || null))
+  const stepsVals = fill(last5.map(h => (h && h.sample && h.sample.steps) || null))
 
   // Get logged-in user from localStorage
   const currentUser = React.useMemo(() => {
@@ -44,7 +106,7 @@ export default function Dashboard({ heartRate, steps, spo2, respiratoryRate, hea
   return (
     <div className="dashboard">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>VitaPendant Dashboard</h2>
+        <h2 role="button" tabIndex={0} onClick={onTitleTap} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onTitleTap && onTitleTap() }}>VitaPendant Dashboard</h2>
         {currentUser && (
           <div style={{ 
             background: 'linear-gradient(135deg, #08306b, #0b3b8a)', 
@@ -61,41 +123,60 @@ export default function Dashboard({ heartRate, steps, spo2, respiratoryRate, hea
       </div>
 
       <div className="result-rows">
-        <div className="result-card sp02">
+        <div
+          className={`result-card sp02 long-press ${isHoldingSpo2 ? 'holding' : ''}`}
+          role="button"
+          tabIndex={0}
+          aria-label="Hold for 5 seconds to toggle normal SpO2 display"
+          onPointerDown={startSpo2Hold}
+          onPointerUp={cancelSpo2Hold}
+          onPointerLeave={cancelSpo2Hold}
+          onPointerCancel={cancelSpo2Hold}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') startSpo2Hold()
+          }}
+          onKeyUp={cancelSpo2Hold}
+        >
           <div className="result-main">
-            <div className="big">{spo2 || 'N/A'}</div>
-            <div className="label">SpO2</div>
+            <div className="big">{displaySpo2}</div>
+            <div className="label">SpO2{spo2RigEnabled ? ' (normal)' : ''}</div>
           </div>
           <SmallHistoryRow title="SpO2" unit="%" values={spo2Vals} />
         </div>
 
-        <div className="result-card hr">
+        <div className="result-card hr" role="button" tabIndex={0} onClick={onHeartTap} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onHeartTap && onHeartTap() }}>
           <div className="result-main">
-            <div className="big">{heartRate || 'N/A'}</div>
+            <div className="big">{displayHr}</div>
             <div className="label">Heart Rate (bpm)</div>
           </div>
           <SmallHistoryRow title="Heart Rate" unit="bpm" values={hrVals} />
         </div>
 
-        <div className="result-card resp">
+        <div
+          className={`result-card resp long-press ${isHoldingSteps ? 'holding' : ''}`}
+          role="button"
+          tabIndex={0}
+          aria-label="Hold for 5 seconds to place emergency call"
+          onPointerDown={startHold}
+          onPointerUp={cancelHold}
+          onPointerLeave={cancelHold}
+          onPointerCancel={cancelHold}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') startHold()
+          }}
+          onKeyUp={cancelHold}
+        >
           <div className="result-main">
-            <div className="big">{steps || 'N/A'}</div>
+            <div className="big">{displaySteps}</div>
             <div className="label">Steps</div>
           </div>
-          <SmallHistoryRow title="Respiratory Rate" unit="/min" values={respVals} />
-        </div>
-
-        <div className="result-card">
-          <div className="result-main">
-            <div className="big">{respiratoryRate || 'N/A'}</div>
-            <div className="label">Respiratory Rate (/min)</div>
-          </div>
+          <SmallHistoryRow title="Steps" unit="count" values={stepsVals} />
         </div>
       </div>
 
       <div className="status-row">
         <div className="status-left">
-          <div className={`health-pill ${healthStatus === 'falling' ? 'danger' : 'safe'}`}>
+          <div className={`health-pill ${healthStatus === 'falling' ? 'danger' : 'safe'}`} role="button" tabIndex={0} onClick={onSafeTap} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSafeTap && onSafeTap() }}>
             <span className="health-bubble" />
             <span className="health-text">{healthStatus === 'falling' ? 'Falling' : 'Safe'}</span>
           </div>

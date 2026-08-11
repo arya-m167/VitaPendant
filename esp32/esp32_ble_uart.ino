@@ -3,7 +3,7 @@
   Collects data from MPU6050 IMU and I2S microphone, sends via BLE UART
   
   Hardware Connections:
-  - MPU6050: SDA=GPIO21, SCL=GPIO22 (I2C)
+  - MPU6050: SDA=GPIO8, SCL=GPIO9 (I2C)
   - INMP441 Microphone: SCK=GPIO14, WS=GPIO15, SD=GPIO32 (I2S)
   - Buzzer: GPIO2
   - LED: GPIO2 (built-in)
@@ -148,7 +148,7 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
   
   // Initialize I2C for MPU6050
-  Wire.begin(21, 22); // SDA=21, SCL=22
+  Wire.begin(8, 9); // SDA=8, SCL=9
   
   // Initialize MPU6050
   Serial.println("🔧 Initializing MPU6050...");
