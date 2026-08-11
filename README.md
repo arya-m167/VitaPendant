@@ -26,26 +26,25 @@ VitaPendant addresses this by closing the gap between the moment a fall happens 
 - **Demo mode** — simulate a full fall-detection cycle in the browser with no hardware required
 
 ## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Firmware | ESP32 (Arduino), BLE UART, MPU6050, MAX30100, LM393 |
-| Backend | Python, FastAPI, SQLAlchemy, SQLite, Twilio |
-| Frontend | React, Vite, Web Bluetooth API |
-
-## Project Structure
-
-```
+Layer	Technology
+Firmware	ESP32 (Arduino), BLE UART, MPU6050, MAX30100, LM393
+Backend	Python, FastAPI, SQLAlchemy, SQLite, Twilio
+Frontend	React, Vite, Web Bluetooth API
+Project Structure
 VitaPendant/
 ├── backend/          # FastAPI server, AI models, database
 ├── frontend/         # React + Vite web dashboard
 ├── esp32/            # Arduino firmware for the pendant
 └── docs/             # Additional guides (hardware, testing, database, emergency calls)
-```
+Hardware
+
+This project was built and tested with a physical VitaPendant device, an ESP32-S3 wired to the MPU6050, MAX30100, and LM393 sensors described above. You don't need that hardware to try VitaPendant out, though:
+
+No hardware? Use Demo Mode (see Getting Started) — the web app simulates sensor data and walks through a full fall-detection cycle, no ESP32 required.
+Want to build your own? Wire an ESP32-S3 to an MPU6050, a MAX30100, and an LM393 sound sensor following the pin mapping in COMPLETE_SYSTEM_GUIDE.md, then flash it with the firmware in esp32/esp32_vitapendant_complete.ino. All the code needed to reproduce the original device is included in this repo — see Run with real hardware for setup steps.
 
 ## Getting Started
-To run the web app on your local device follow the steps: 
-
+To run the web app on your local device, follow the steps mentioned below: 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (for the frontend)
