@@ -16,14 +16,14 @@ VitaPendant addresses this by closing the gap between the moment a fall happens 
 
 ## Features
 
-- **Multi-model AI fall detection** — a SisFall neural network, a fuzzy logic system, a threshold-based microcontroller algorithm, and a simple heuristic model all vote together (weighted 35% / 35% / 20% / 10%) on whether a fall occurred
-- **Real-time vitals** — heart rate and SpO2 via a MAX30100 sensor (heart rate only displayed at ≥30 BPM to filter out invalid readings)
-- **Motion & gait analysis** — step counting, cadence, stride length, and walking speed from an MPU6050 IMU
-- **Ambient sound sensing** — an LM393 sound sensor feeds impact-sound data into the fuzzy logic model
-- **Smart buzzer alerts** — the pendant's buzzer only activates on an AI-confirmed fall, not on movement or vitals alone
-- **Automatic emergency calls** — Twilio places a voice call to your first saved emergency contact when a fall is detected
-- **Web dashboard** — live sensor readouts, Bluetooth device pairing, contact management, and event history
-- **Demo mode** — simulate a full fall-detection cycle in the browser with no hardware required
+- **Multi-model AI fall detection**: a SisFall neural network, a fuzzy logic system, a threshold-based microcontroller algorithm, and a simple heuristic model all vote together (weighted 35% / 35% / 20% / 10%) on whether a fall occurred
+- **Real-time vitals**: heart rate and SpO2 via a MAX30100 sensor (heart rate only displayed at ≥30 BPM to filter out invalid readings)
+- **Motion & gait analysis**: step counting, cadence, stride length, and walking speed from an MPU6050 IMU
+- **Ambient sound sensing**: an LM393 sound sensor feeds impact-sound data into the fuzzy logic model
+- **Smart buzzer alerts**: the pendant's buzzer only activates on an AI-confirmed fall, not on movement or vitals alone
+- **Automatic emergency calls**: Twilio places a voice call to your first saved emergency contact when a fall is detected
+- **Web dashboard**: live sensor readouts, Bluetooth device pairing, contact management, and event history
+- **Demo mode**: simulate a full fall-detection cycle in the browser with no hardware required
 
 ## Tech Stack
 Layer	Technology
@@ -32,10 +32,10 @@ Backend	Python, FastAPI, SQLAlchemy, SQLite, Twilio
 Frontend	React, Vite, Web Bluetooth API
 Project Structure
 VitaPendant/
-├── backend/          # FastAPI server, AI models, database
-├── frontend/         # React + Vite web dashboard
-├── esp32/            # Arduino firmware for the pendant
-└── docs/             # Additional guides (hardware, testing, database, emergency calls)
+--> backend/          # FastAPI server, AI models, database
+--> frontend/         # React + Vite web dashboard
+--> esp32/            # Arduino firmware for the pendant
+--> docs/             # Additional guides (hardware, testing, database, emergency calls)
 Hardware
 
 This project was built and tested with a physical VitaPendant device, an ESP32-S3 wired to the MPU6050, MAX30100, and LM393 sensors described above. You don't need that hardware to try VitaPendant out, though:
